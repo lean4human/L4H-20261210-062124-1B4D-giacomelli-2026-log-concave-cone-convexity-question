@@ -24,6 +24,30 @@
           "value": "命题 3.4 将第一次迭代的对数凹不等式写成关于初值的二次条件。凸性子问考察在固定递推下，各次迭代同时非负的性质是否在初值的凸组合下保持。"
         }
       },
+      "review": {
+        "boundary_cases": "The first computed term is a_d. The first center at depth i is n=i, with n=0 allowed at depth zero, where the test is nonnegativity of a_0.",
+        "correspondence": {
+          "conclusion": "The affirmative claim is convexity of every cone in the stated family, under real convex combinations in the initial-data space.",
+          "correspondence": "Reindex the recurrence by m=n+1 and use Fin d → ℝ for ℝ^d. Natural i,n satisfying i≤n express the allowed centers of the i-fold operator. Increasing order and companion-state order differ by a linear coordinate permutation.",
+          "definitions": "Equation (3) defines the affine recurrence with initial data in increasing order. Definition 2.1 supplies the operator. The frozen cone uses all interior iterates including the identity iterate.",
+          "hypotheses": "The order is a natural number at least three. The coefficients and initial values are real. The two coefficient vectors are fixed within each individual cone.",
+          "reviewer": "site-review-_RVUoasgWFobAIYb8gnPIvGNZyGRZSIQyaDzSQZi96w",
+          "scope": "Section 7(1) is recorded under the explicit interior convention including depth zero. The introduction starts at depth one, and the source gives examples consistent with that reading. The upstream witness refutes convexity under both conventions. The review covers specifically the convexity subquestion.",
+          "source_statement": "ArXiv:2604.14391v1, Section 7(1), printed page 13, asks “Is it convex?” for the initial-data cone of order d≥3."
+        },
+        "dependencies": "The statement uses equation (3), the operator in Definition 2.1 and the question in Section 7(1). The target imports Mathlib. The proof wrapper cites a fixed TrureTuring declaration.",
+        "domains": "All coefficients and initial coordinates range over the reals. Both the depth and the sequence index are natural numbers, subject to the interior condition.",
+        "evidence": {
+          "audit_sha256": "ac0e6f4252729f1f8d67be7ef65c16b20ed2ddb21db45254e38bbe4f6cfcb092",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d963889b0c9a549199b82a411822e4e08c2ae5d9bff2e60341b7f8512f9a6072"
+        },
+        "nonvacuity": "The order-three family is present and the zero vector belongs to every cone. The fixed witness uses two distinct members and a midpoint that violates an interior test.",
+        "preparer": "site-publication-63a519c962f26ba7aa31c726e57ecbe2eee6a599",
+        "reviewer": "site-review-_RVUoasgWFobAIYb8gnPIvGNZyGRZSIQyaDzSQZi96w",
+        "source_sha256": "cc801f348bfc4934e45508606678c3c19055a8313ca1cb2abcc5a479fd8929f9",
+        "target_digest": "8373805c6aee22637616fa2cdb259c395323f98742222891d84428ca04fad5ab"
+      },
       "source": {
         "authors": [
           "Piero Giacomelli"
@@ -34,7 +58,7 @@
         "revision": "63a519c962f26ba7aa31c726e57ecbe2eee6a599",
         "sha256": "cc801f348bfc4934e45508606678c3c19055a8313ca1cb2abcc5a479fd8929f9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8373805c6aee22637616fa2cdb259c395323f98742222891d84428ca04fad5ab"
     }
   }
