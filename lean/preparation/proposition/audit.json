@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first recursive step is m=d, equivalently n=d−1. Each k is at most d−1, so n−k is a valid strictly earlier index and natural subtraction agrees with integer subtraction.",
+      "clause": "affine-recurrence",
+      "conclusion": "The coefficient at position k is p_k n+q_k and multiplies a_{n-k}. The Lean real cast of m−1 gives n in this branch.",
+      "definitions": "With m equal to n+1, giacomelliSeq takes the first d values directly from the initial tuple and sums over Fin d in the recursive branch.",
+      "dependencies": "Equation (3) on page 2 supplies the recurrence and real coefficients. The Lean definition uses Fin d and arithmetic on the natural indices to implement that recurrence.",
+      "hypotheses": "The coefficient vectors p and q have d real entries and are held fixed across all indices. The source equation imposes no sign restriction on them.",
+      "nonvacuity": "All initial values are assigned before recursion starts, and the zero initial tuple generates the zero sequence for any coefficient pair.",
+      "quantifiers": "For each natural order d at least three, every pair of real coefficient vectors and every real initial vector generate a sequence with a value at each natural index.",
+      "scope_and_credit": "This is Giacomelli’s affine recurrence family. Increasing-order initial coordinates agree with equation (3), and reversal into the companion-state order preserves convexity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first application at n=1 reads a_0, a_1 and a_2. The total Lean function has a value at n=0, and the cone only reads valid interior terms at positive depth.",
+      "clause": "log-concavity-operator",
+      "conclusion": "The nonnegative result of this operation is the log-concavity condition at that index, since the center square is at least the adjacent product.",
+      "definitions": "The operator squares the center value and subtracts the product of its successor and predecessor, in that order as regards the sign of the result.",
+      "dependencies": "The sign and three terms come directly from equation (2) and Definition 2.1. The source’s determinant display and matrix tests play no role in defining the operator.",
+      "hypotheses": "The source inequality (1) reads the operator where both neighbors exist, starting with the center index n=1.",
+      "nonvacuity": "For every valid order, the first three terms exist and may be prescribed through the initial tuple, including the first operator test.",
+      "quantifiers": "The determinant formula holds for each index n at least one of any real sequence on the natural numbers.",
+      "scope_and_credit": "The formula follows the operator specified in Giacomelli’s Definition 2.1, which cites McNamara and Sagan.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=i, the left edge of the window is a_0. At positive depth, its three immediate calls are at depth i−1 with indices at least i−1. At i=n=0, the condition is a_0≥0.",
+      "clause": "interior-iterate-membership",
+      "conclusion": "Membership is equivalent to all the specified values being nonnegative. The depth-zero clause explicitly requires a_n≥0 at every original index.",
+      "definitions": "Function iteration of giacomelliLogConcaveOp applied to the generated sequence represents L to the power i. Its zeroth iterate is the original sequence.",
+      "dependencies": "Section 7(1) gives the inequalities and Definition 2.1 indexes infinite log-concavity by i in ℕ. The evaluation at interior centers also agrees with Theorem 5.1(ii) at depth two.",
+      "hypotheses": "The sequence is the one generated from this initial vector and the fixed real coefficient pair. Each tested center supports a complete window of radius i.",
+      "nonvacuity": "The zero initial vector is a member because all generated terms and their iterates vanish. A depth-zero test can be substantive for sign-changing sequences.",
+      "quantifiers": "For each fixed recurrence and candidate initial vector, every natural depth i and every natural center n satisfying i≤n is checked.",
+      "scope_and_credit": "The frozen statement adopts zero in the natural depth range of Definition 2.1. The introduction uses i≥1. The fixed refutation has both witnesses nonnegative at depth zero and fails at positive depth.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum allowed order is d=3. The two indices can coincide, and the pair i=n=0 is included by the stated depth convention.",
+      "clause": "domains-and-depth",
+      "conclusion": "The two real coefficient tuples have the specified length and the carrier of the cone is precisely the full real space of initial tuples.",
+      "definitions": "A real d-tuple is represented by a function Fin d → ℝ. Natural i and n with i≤n encode exactly the stated inequalities 0≤i≤n on integers.",
+      "dependencies": "The real domains are specified after equation (3) on page 2. The lower bound on the order is from Section 7(1), and Definition 2.1 motivates the natural depth parameter.",
+      "hypotheses": "The hypothesis 3≤d comes from the outer target quantifier. The only condition on the two natural indices for a cone test is i≤n.",
+      "nonvacuity": "There exist natural orders meeting the bound, real tuples of each allowed length and natural index pairs satisfying the stated inequality.",
+      "quantifiers": "The target first quantifies over the order and real coefficient pair, then quantifies over natural depths and natural centers inside each membership test.",
+      "scope_and_credit": "The manuscript records the ambient domains for Giacomelli’s convexity subquestion, with an explicit choice of the valid index and depth convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order three is included by 3≤d. Coefficients may vanish, and the cited example has nonzero slopes, including the slope of its last lag.",
+      "clause": "universal-convexity",
+      "conclusion": "wishpool_target_prop records the affirmative answer to “Is it convex?” for all permitted parameters. The fixed declaration supplies the negation of that universal proposition under the same cone convention.",
+      "definitions": "Mathlib Convex ℝ expresses closure under combinations of two members with nonnegative real weights summing to one, in the real vector space of initial data.",
+      "dependencies": "The proposition uses the recurrence and iterate-membership definitions with Mathlib real convexity. Proposition 3.4 is background for the source question.",
+      "hypotheses": "A pair of points used for convexity must both lie in the same cone. The recurrence coefficients are fixed for that cone before its convexity is considered.",
+      "nonvacuity": "The registered refutation uses two members for one order-three affine recurrence and their midpoint, whose first interior inequality fails.",
+      "quantifiers": "For every natural d with 3≤d and every pair p,q of real d-tuples, the question asks for convexity of the cone defined with that one fixed pair.",
+      "scope_and_credit": "Piero Giacomelli posed the convexity subquestion in Section 7(1). TrureTuring supplied the fixed formal refutation. The source’s requests for a geometric characterization and simple connectedness are independent.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d963889b0c9a549199b82a411822e4e08c2ae5d9bff2e60341b7f8512f9a6072",
+  "repository": "lean4human/L4H-20261210-062124-1B4D-giacomelli-2026-log-concave-cone-convexity-question",
+  "reviewer_operation": "site-review-_RVUoasgWFobAIYb8gnPIvGNZyGRZSIQyaDzSQZi96w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript gives the real initial tuple and the complete affine recurrence of equation (3), the signed operator of Definition 2.1, every valid iterate and its index range, and the affirmative universal convexity proposition answering Section 7(1). The adopted zero-depth convention follows the natural-depth reading of Definition 2.1 and is stated explicitly. The introduction writes the iteration range as i≥1, so the two conventions can define different member sets. The fixed refutation applies to the recorded target and its witnesses also apply with positive depths alone. The other questions in Section 7 retain their separate scope.",
+  "source_digest": "cc801f348bfc4934e45508606678c3c19055a8313ca1cb2abcc5a479fd8929f9",
+  "target_id": "proposition"
+}
